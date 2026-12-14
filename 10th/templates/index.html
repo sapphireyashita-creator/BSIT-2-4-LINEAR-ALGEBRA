@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RREF Calculator</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <div class="game-screen" id="startScreen">
+    <img src="/static/images/background1.0.jpg" alt="Village Flower Shop" class="bg-image">
+
+    <button class="pixel-start-btn" id="startBtn">START</button>
+  </div>
+
+  <div class="game-screen hidden" id="calculatorScreen">
+    <img src="/static/images/background2.1.jpg" alt="Flower Shop Desk" class="bg-image">
+
+    <div class="receipt-overlay">
+      <h2 class="receipt-header">ORDER RECEIPT</h2>
+      <p class="receipt-label">ENTER YOUR MATRIX</p>
+
+      <div class="dimensions-row">
+        <div class="dim-group">
+          <label for="rowsInput">ROWS</label>
+          <input type="number" id="rowsInput" class="pill-input" min="1" max="8" value="4">
+        </div>
+        <div class="dim-group">
+          <label for="colsInput">COLUMNS</label>
+          <input type="number" id="colsInput" class="pill-input" min="1" max="8" value="3">
+        </div>
+      </div>
+
+      <label class="aug-row">
+        <input type="checkbox" id="augCheck">
+        LAST COLUMN = CONSTANTS (LINEAR SYSTEM)
+      </label>
+
+      <div class="matrix-grid" id="matrixGrid"></div>
+
+      <div class="receipt-actions">
+        <button type="button" id="resetBtn" class="btn-reset">RESET</button>
+        <button type="button" id="computeBtn" class="btn-compute">COMPUTE RREF</button>
+      </div>
+    </div>
+
+    <div class="monitor-screen" id="monitorOutput">
+      <div class="monitor-placeholder">READY FOR MATRIX...</div>
+    </div>
+  </div>
+
+  <div class="game-screen hidden" id="loadingScreen">
+    <img src="/static/images/background3.jpg" alt="Flower Shop Craft Table" class="bg-image">
+
+    <div class="loading-overlay">
+      <img src="/static/images/scis1.jpg" alt="Scissors" class="scissors-anim">
+      <p class="loading-text">WORKING ON YOUR ORDER...</p>
+    </div>
+  </div>
+
+  <div class="game-screen hidden" id="initialMatrixScreen">
+    <img src="/static/images/background4.jpg" alt="Initial Matrix Board" class="bg-image">
+
+    <div class="board-overlay">
+      <h2 class="board-title">INITIAL MATRIX</h2>
+
+      <div class="board-matrix-grid" id="initialMatrixGrid"></div>
+
+      <button type="button" class="board-btn btn-next" id="initialNextBtn">NEXT &rarr;</button>
+    </div>
+  </div>
+
+  <div class="game-screen hidden" id="stepScreen">
+    <img src="/static/images/background4.jpg" alt="Step RREF Board" class="bg-image">
+
+    <div class="board-overlay">
+      <div class="step-header">
+        <h2 class="step-title" id="stepTitle">STEP 1</h2>
+        <p class="step-subtitle" id="stepSubtitle"></p>
+      </div>
+
+      <div class="step-body">
+        <div class="step-op" id="stepOp"></div>
+        <div class="board-matrix-grid" id="stepMatrixGrid"></div>
+      </div>
+
+      <div class="step-nav">
+        <button type="button" class="board-btn btn-back" id="stepBackBtn">&larr; BACK</button>
+        <button type="button" class="board-btn btn-why" id="stepWhyBtn">HOW?</button>
+        <button type="button" class="board-btn btn-next" id="stepNextBtn">NEXT &rarr;</button>
+      </div>
+    </div>
+
+    <div class="step-detail hidden" id="stepDetail">
+      <img class="detail-flower" src="/static/images/flower.png" alt=""
+           onerror="this.replaceWith(document.createTextNode('💐'))">
+      <div class="detail-text" id="stepDetailText"></div>
+    </div>
+  </div>
+
+  <div class="game-screen hidden" id="rrefScreen">
+    <img src="/static/images/background4.jpg" alt="Reduced Row Echelon Form Board" class="bg-image">
+
+    <div class="board-overlay">
+      <h2 class="board-title">REDUCED ROW ECHELON FORM</h2>
+
+      <div class="board-matrix-grid" id="rrefMatrixGrid"></div>
+
+      <div class="step-nav">
+        <button type="button" class="board-btn btn-back" id="rrefBackBtn">&larr; BACK</button>
+        <button type="button" class="board-btn btn-next" id="rrefEndBtn">END &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-screen hidden" id="solutionScreen">
+    <img src="/static/images/background4.jpg" alt="Solution Board" class="bg-image">
+
+    <div class="board-overlay">
+      <h2 class="board-title">SOLUTION</h2>
+
+      <div class="solution-box" id="solutionBox"></div>
+
+      <div class="step-nav">
+        <button type="button" class="board-btn btn-back" id="solutionBackBtn">&larr; BACK</button>
+        <button type="button" class="board-btn btn-next" id="solutionEndBtn">END &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-screen hidden" id="deliveringScreen">
+    <img src="/static/images/background3.jpg" alt="Flower Shop Craft Table" class="bg-image">
+
+    <div class="loading-overlay">
+      <img src="/static/images/bike4.1.png" alt="Flower Delivery Bicycle" class="bike-anim">
+      <p class="loading-text">DELIVERING...</p>
+    </div>
+  </div>
+
+  <div class="game-screen hidden" id="endScreen">
+    <img src="/static/images/background5.jpg" alt="Flower Bouquet" class="bg-image">
+
+    <div class="end-overlay">
+
+      <div class="end-buttons">
+        <button type="button" class="board-btn" id="tryAgainBtn">TRY AGAIN</button>
+        <button type="button" class="board-btn" id="quitBtn">QUIT</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
